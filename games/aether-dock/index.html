@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蒼穹の浮遊開拓船団 — Aether Dock Co-op</title>
+  <meta name="description" content="インクリメンタル成長、リアルタイム空島コロニーシミュレーション、AI仲間＆2Pローカル協力を融合したブラウザゲーム。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-hud">
+      <div class="hud-title-group">
+        <span class="back-link">shinosk/games</span>
+        <h1 class="game-title">蒼穹の浮遊開拓船団</h1>
+      </div>
+
+      <div class="hud-resources" aria-label="保有資源">
+        <div class="res-chip">
+          <span class="res-dot timber"></span>
+          <span class="res-name">資材</span>
+          <strong class="res-val" id="res-timber">0</strong>
+          <span class="res-rate" id="rate-timber">+0.0/s</span>
+        </div>
+        <div class="res-chip">
+          <span class="res-dot aether"></span>
+          <span class="res-name">エーテル</span>
+          <strong class="res-val" id="res-aether">0</strong>
+          <span class="res-rate" id="rate-aether">+0.0/s</span>
+        </div>
+        <div class="res-chip">
+          <span class="res-dot bio"></span>
+          <span class="res-name">食糧</span>
+          <strong class="res-val" id="res-bio">0</strong>
+          <span class="res-rate" id="rate-bio">+0.0/s</span>
+        </div>
+        <div class="res-chip">
+          <span class="res-dot bond"></span>
+          <span class="res-name">絆Pt</span>
+          <strong class="res-val" id="res-bond">0</strong>
+          <span class="res-rate" id="rate-bond">+0.0/s</span>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <button class="ctrl-btn" id="btn-two-player" type="button">2P協力: OFF</button>
+        <button class="ctrl-btn" id="btn-mute" type="button">音声: ON</button>
+        <button class="ctrl-btn" id="btn-save" type="button">セーブ</button>
+        <button class="ctrl-btn danger" id="btn-reset" type="button">初期化</button>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <section class="stage-column" aria-label="空島シミュレーション画面">
+        <div class="stage-status-strip">
+          <div class="status-cell power-cell">
+            <span id="power-text">電力 0/0 (100%)</span>
+            <div class="meter-track"><div class="meter-fill amber" id="power-fill" style="width:100%"></div></div>
+          </div>
+          <div class="status-cell">
+            <span class="status-label">高度</span>
+            <strong id="altitude-text">0 m</strong>
+            <span class="status-sub" id="altitude-rate">+0.0 m/s</span>
+          </div>
+          <div class="status-cell">
+            <span class="weather-badge" id="weather-badge" data-weather="clear">晴天・安定</span>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="sim-canvas" aria-label="空島コロニーシミュレーションキャンバス"></canvas>
+          <div class="canvas-footer-bar">
+            <div class="synergy-group">
+              <span id="synergy-text">協力Pt 30/100</span>
+              <div class="meter-track synergy-track"><div class="meter-fill teal" id="synergy-fill" style="width:30%"></div></div>
+              <span class="combo-badge hidden" id="combo-badge">SYNC x1</span>
+            </div>
+            <button class="harvest-btn" id="btn-quick-harvest" type="button">ハース採掘</button>
+          </div>
+        </div>
+
+        <div class="p2-hint-bar hidden" id="p2-hint-bar">
+          <strong>2Pローカル協力中:</strong>
+          P1はマウスで施設や「SYNC!」リングをクリック ／ P2は <code>矢印キー</code> または <code>WASD</code> でドローン操縦、<code>Space</code> / <code>Enter</code> で回収・修理・デュアルシンク！
+        </div>
+
+        <div class="log-box" aria-live="polite">
+          <div class="log-header">船団ログ＆仲間の声</div>
+          <ul class="log-list" id="log-list"></ul>
+        </div>
+      </section>
+
+      <aside class="inspector-column" aria-label="開拓操作パネル">
+        <nav class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="build" type="button" role="tab">建設・技術</button>
+          <button class="tab-btn" data-tab="coop" type="button" role="tab">仲間・協力</button>
+          <button class="tab-btn" data-tab="voyage" type="button" role="tab">遠征・転生</button>
+        </nav>
+
+        <div class="tab-content" id="tab-build"></div>
+        <div class="tab-content hidden" id="tab-coop"></div>
+        <div class="tab-content hidden" id="tab-voyage"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
